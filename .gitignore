@@ -1,5 +1,12 @@
+node_modules/
+dist/
+server/data/
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+.env
+.env.*
+!.env.example
 .DS_Store
 Thumbs.db
-desktop.ini
-.vscode/
 *.log

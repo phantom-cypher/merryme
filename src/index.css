@@ -1,0 +1,292 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --font-serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+    --font-playfair: 'Playfair Display', Georgia, 'Times New Roman', serif;
+    --font-script: 'Caveat', 'Brush Script MT', cursive;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: #0b1211;
+    color: #f4efe6;
+    overflow-x: hidden;
+  }
+}
+
+.atelier-bg {
+  background-color: #0b1211;
+  background-image:
+    radial-gradient(ellipse 80% 50% at 15% 0%, rgba(229, 193, 108, 0.12), transparent 60%),
+    radial-gradient(ellipse 70% 55% at 88% 12%, rgba(20, 88, 72, 0.25), transparent 60%),
+    radial-gradient(ellipse 65% 45% at 50% 100%, rgba(168, 85, 70, 0.11), transparent 65%);
+}
+
+.font-editorial {
+  font-family: var(--font-serif);
+}
+
+.font-playfair {
+  font-family: var(--font-playfair);
+}
+
+.font-script {
+  font-family: var(--font-script);
+}
+
+.font-modern {
+  font-family: var(--font-sans);
+}
+
+/* Tactile paper grain overlay */
+.paper-grain {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 0),
+    radial-gradient(rgba(0, 0, 0, 0.04) 1px, transparent 0);
+  background-size: 22px 22px;
+  background-position: 0 0, 11px 11px;
+}
+
+.paper-linen {
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      rgba(120, 100, 80, 0.03) 0px,
+      rgba(120, 100, 80, 0.03) 1px,
+      transparent 1px,
+      transparent 4px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      rgba(120, 100, 80, 0.03) 0px,
+      rgba(120, 100, 80, 0.03) 1px,
+      transparent 1px,
+      transparent 4px
+    );
+}
+
+/* 3D Envelope animations */
+.perspective-1200 {
+  perspective: 1200px;
+}
+
+.perspective-1400 {
+  perspective: 1400px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+}
+
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes envelopeFloatIn {
+  0% {
+    opacity: 0;
+    transform: translateY(34px) scale(0.92);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes sealGlowPulse {
+  0%, 100% {
+    box-shadow: 0 0 18px 2px rgba(245, 196, 95, 0.35), inset 0 2px 6px rgba(255, 255, 255, 0.35);
+  }
+  50% {
+    box-shadow: 0 0 34px 10px rgba(245, 196, 95, 0.65), inset 0 2px 8px rgba(255, 255, 255, 0.5);
+  }
+}
+
+@keyframes sealParticleRise {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) scale(0.4);
+  }
+  25% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--tx, 18px), var(--ty, -44px)) scale(1.15);
+  }
+}
+
+@keyframes letterUnfold3D {
+  0% {
+    opacity: 0;
+    transform: perspective(1400px) translateY(52px) rotateX(-34deg) scale(0.92);
+  }
+  55% {
+    opacity: 1;
+    transform: perspective(1400px) translateY(-6px) rotateX(6deg) scale(1.01);
+  }
+  100% {
+    opacity: 1;
+    transform: perspective(1400px) translateY(0) rotateX(0deg) scale(1);
+  }
+}
+
+@keyframes goldBorderShimmer {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes bokehFloat {
+  0%, 100% {
+    transform: translate(0px, 0px) scale(1);
+    opacity: 0.32;
+  }
+  50% {
+    transform: translate(12px, -16px) scale(1.12);
+    opacity: 0.56;
+  }
+}
+
+@keyframes cardReveal {
+  0% {
+    opacity: 0;
+    transform: translateY(28px) scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes bookOpen {
+  0% {
+    opacity: 0;
+    transform: perspective(1200px) rotateY(-24deg) scale(0.94);
+  }
+  100% {
+    opacity: 1;
+    transform: perspective(1200px) rotateY(0deg) scale(1);
+  }
+}
+
+@keyframes ribbonPop {
+  0% {
+    opacity: 0;
+    transform: scale(0.88) rotate(-1.5deg);
+  }
+  65% {
+    opacity: 1;
+    transform: scale(1.02) rotate(0.4deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+.animate-float-slow {
+  animation: floatSlow 4.5s ease-in-out infinite;
+}
+
+.animate-envelope-enter {
+  animation: envelopeFloatIn 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-seal-glow {
+  animation: sealGlowPulse 2.4s ease-in-out infinite;
+}
+
+.animate-letter-unfold {
+  animation: letterUnfold3D 0.95s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-gold-shimmer {
+  background-size: 220% 220%;
+  animation: goldBorderShimmer 5.5s ease-in-out infinite;
+}
+
+.animate-bokeh {
+  animation: bokehFloat 7s ease-in-out infinite;
+}
+
+.animate-card-reveal {
+  animation: cardReveal 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-book-open {
+  animation: bookOpen 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-ribbon-pop {
+  animation: ribbonPop 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float-slow,
+  .animate-envelope-enter,
+  .animate-seal-glow,
+  .animate-letter-unfold,
+  .animate-gold-shimmer,
+  .animate-bokeh,
+  .animate-card-reveal,
+  .animate-book-open,
+  .animate-ribbon-pop {
+    animation: none !important;
+  }
+}
+
+/* Custom subtle scrollbars */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(120, 113, 108, 0.28);
+  border-radius: 9999px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: rgba(120, 113, 108, 0.45);
+}
+
+/* Print / Save as PDF clean styling */
+@media print {
+  body {
+    background: #ffffff !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-only-card {
+    box-shadow: none !important;
+    margin: 0 auto !important;
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+}
