@@ -1,5 +1,6 @@
 node_modules/
 dist/
+.netlify/
 server/data/
 *.sqlite
 *.sqlite-wal

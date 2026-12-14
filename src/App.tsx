@@ -287,8 +287,9 @@ export function App(): React.ReactElement {
     setRedoStack([]);
     setPreviewSealed(false);
     setAppMode('studio');
-    if (window.location.hash || window.location.pathname !== '/') {
-      window.history.replaceState(null, '', '/');
+    const baseUrl = import.meta.env.BASE_URL || '/';
+    if (window.location.hash || window.location.pathname !== baseUrl) {
+      window.history.replaceState(null, '', baseUrl);
     }
     showToast('Started a fresh card');
   };
@@ -326,8 +327,9 @@ export function App(): React.ReactElement {
     }));
     setAppMode('studio');
     setPreviewSealed(false);
-    if (window.location.hash || window.location.pathname !== '/') {
-      window.history.replaceState(null, '', '/');
+    const baseUrl = import.meta.env.BASE_URL || '/';
+    if (window.location.hash || window.location.pathname !== baseUrl) {
+      window.history.replaceState(null, '', baseUrl);
     }
   };
 
