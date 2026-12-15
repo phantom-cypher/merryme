@@ -11,6 +11,7 @@ import {
 } from 'lucide-react';
 import { UI_TRANSLATIONS } from '../data/translations';
 import type { GreetingCardData, GroupContribution } from '../types/greeting';
+import { trackEvent } from '../utils/analytics';
 import { greetingAudio } from '../utils/audio';
 import { resolveCardStyle } from '../utils/themeResolver';
 import { CinematicEnvelope } from './CinematicEnvelope';
@@ -76,6 +77,11 @@ export const EnvelopeStage: React.FC<EnvelopeStageProps> = ({
       setIsOpened(true);
       setIsOpeningAnim(false);
       setRevealKey((k) => k + 1);
+      trackEvent('card_reveal', {
+        reveal_style: card.entrance,
+        occasion: card.occasion,
+        language: card.language,
+      });
     }, 520);
   };
 

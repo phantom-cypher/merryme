@@ -42,6 +42,7 @@ import {
   exportCardAsPng,
   exportStandaloneHtml,
 } from '../utils/export';
+import { trackEvent } from '../utils/analytics';
 import { buildShareUrl } from '../utils/share';
 
 interface ShareModalProps {
@@ -192,6 +193,7 @@ export const ShareModal: React.FC<ShareModalProps> = ({
     try {
       await navigator.clipboard.writeText(textToCopy);
       setCopied(true);
+      trackEvent('share_clicked', { channel: 'copy_link' });
       window.setTimeout(() => setCopied(false), 2200);
     } catch {
       setExportError('Clipboard access was blocked. Please copy the link manually.');
@@ -206,6 +208,7 @@ export const ShareModal: React.FC<ShareModalProps> = ({
         text: `${card.senderName ? `${card.senderName} sent you a greeting` : 'Someone sent you a greeting'} on MERRYME!`,
         url: cloudPublicUrl || shareInfo.url,
       });
+      trackEvent('share_clicked', { channel: 'native' });
     } catch {
       // Cancelled
     }
@@ -437,6 +440,7 @@ export const ShareModal: React.FC<ShareModalProps> = ({
                   href={`https://wa.me/?text=${shareText}`}
                   target="_blank"
                   rel="noopener noreferrer"
+                  onClick={() => trackEvent('share_clicked', { channel: 'whatsapp' })}
                   className="inline-flex items-center gap-1.5 rounded-xl border border-white/12 bg-white/[0.05] px-3 py-2 text-xs font-semibold text-stone-100 hover:bg-white/[0.11]"
                 >
                   <MessageCircle className="h-3.5 w-3.5 text-emerald-400" />
@@ -446,6 +450,7 @@ export const ShareModal: React.FC<ShareModalProps> = ({
                   href={facebookUrl}
                   target="_blank"
                   rel="noopener noreferrer"
+                  onClick={() => trackEvent('share_clicked', { channel: 'facebook' })}
                   className="inline-flex items-center gap-1.5 rounded-xl border border-white/12 bg-white/[0.05] px-3 py-2 text-xs font-semibold text-stone-100 hover:bg-white/[0.11]"
                 >
                   <Share2 className="h-3.5 w-3.5 text-blue-400" />
@@ -453,6 +458,7 @@ export const ShareModal: React.FC<ShareModalProps> = ({
                 </a>
                 <a
                   href={`mailto:?subject=${emailSubject}&body=${shareText}`}
+                  onClick={() => trackEvent('share_clicked', { channel: 'email' })}
                   className="inline-flex items-center gap-1.5 rounded-xl border border-white/12 bg-white/[0.05] px-3 py-2 text-xs font-semibold text-stone-100 hover:bg-white/[0.11]"
                 >
                   <Mail className="h-3.5 w-3.5 text-sky-400" />
@@ -460,6 +466,7 @@ export const ShareModal: React.FC<ShareModalProps> = ({
                 </a>
                 <a
                   href={`sms:?&body=${shareText}`}
+                  onClick={() => trackEvent('share_clicked', { channel: 'sms' })}
                   className="inline-flex items-center gap-1.5 rounded-xl border border-white/12 bg-white/[0.05] px-3 py-2 text-xs font-semibold text-stone-100 hover:bg-white/[0.11]"
                 >
                   <MessageCircle className="h-3.5 w-3.5 text-indigo-400" />
@@ -497,6 +504,7 @@ export const ShareModal: React.FC<ShareModalProps> = ({
                       a.href = qrDataUrl;
                       a.download = buildSafeFilename(card, 'qr.png');
                       a.click();
+                      trackEvent('export_downloaded', { format: 'qr' });
                     }}
                     className="mt-3 inline-flex items-center gap-1.5 rounded-xl border border-white/15 bg-white/[0.06] px-3 py-1.5 text-xs font-semibold text-stone-100 hover:bg-white/[0.12]"
                   >
@@ -832,6 +840,7 @@ export const ShareModal: React.FC<ShareModalProps> = ({
                 setExportStatus('Rendering high-res PNG...');
                 try {
                   await exportCardAsPng(card);
+                  trackEvent('export_downloaded', { format: 'png' });
                   setExportStatus('PNG downloaded!');
                 } catch (err) {
                   setExportError(err instanceof Error ? err.message : 'PNG export failed.');
@@ -861,6 +870,7 @@ export const ShareModal: React.FC<ShareModalProps> = ({
                 setExportStatus('Recording animated greeting video...');
                 try {
                   const res = await exportAnimatedVideo(card, (pct) => setVideoProgress(pct));
+                  trackEvent('export_downloaded', { format: res.extension });
                   setExportStatus(`Animated .${res.extension} video downloaded!`);
                 } catch (err) {
                   setExportError(err instanceof Error ? err.message : 'Video export failed.');
@@ -892,6 +902,7 @@ export const ShareModal: React.FC<ShareModalProps> = ({
               onClick={() => {
                 setExportError(null);
                 exportStandaloneHtml(card);
+                trackEvent('export_downloaded', { format: 'html' });
                 setExportStatus('Offline interactive HTML card downloaded!');
               }}
               className="flex w-full items-center justify-between rounded-2xl border border-white/10 bg-[#0c1413] px-4 py-3 text-left transition hover:border-amber-300/45 hover:bg-white/[0.05]"
@@ -910,7 +921,10 @@ export const ShareModal: React.FC<ShareModalProps> = ({
 
             <button
               type="button"
-              onClick={() => window.print()}
+              onClick={() => {
+                trackEvent('export_downloaded', { format: 'print' });
+                window.print();
+              }}
               className="flex w-full items-center justify-between rounded-2xl border border-white/10 bg-[#0c1413] px-4 py-3 text-left transition hover:border-amber-300/45 hover:bg-white/[0.05]"
             >
               <div className="flex items-center gap-3">

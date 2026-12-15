@@ -12,6 +12,7 @@ import {
   sanitizeHexColor,
   sanitizeImageDataUrl,
 } from './sanitize';
+import { sanitizeLocationForAnalytics, validateGaMeasurementId } from './analytics';
 import { buildShareUrl, decodeGreetingToken, extractTokenFromLocation } from './share';
 import { detectVoiceAvailability } from './speech';
 
@@ -138,5 +139,17 @@ describe('multilingual, all-occasion, and speech checks', () => {
     const avail = detectVoiceAvailability('tw');
     expect(avail.supported).toBe(false);
     expect(avail.matchingVoices).toHaveLength(0);
+  });
+
+  it('validates GA4 Measurement IDs and strips personal #c= tokens from analytics URLs', () => {
+    expect(validateGaMeasurementId('g-abc12345')).toBe('G-ABC12345');
+    expect(validateGaMeasurementId('G-1234567890')).toBe('G-1234567890');
+    expect(validateGaMeasurementId('UA-12345-1')).toBeNull();
+    expect(validateGaMeasurementId('<script>alert(1)</script>')).toBeNull();
+
+    const cleaned = sanitizeLocationForAnalytics(
+      'https://phantom-cypher.github.io/merryme/?c=secretPayload&g=xmas#c=N4IgSecret'
+    );
+    expect(cleaned).toBe('https://phantom-cypher.github.io/merryme/?g=xmas');
   });
 });

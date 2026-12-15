@@ -43,6 +43,7 @@ All secrets live strictly in server environment variables (never exposed in `src
 | `LIBRETRANSLATE_API_KEY` | Optional | API key if your `LIBRETRANSLATE_URL` instance requires one. |
 | `HF_TOKEN` | Optional | HuggingFace Inference token enabling server-side Meta MMS-TTS (`facebook/mms-tts-aka`, `ewe`, `gaa`, `dag`, `eng`) via `POST /api/tts`. |
 | `MERRYME_TTS_URL` | Optional | Custom self-hosted TTS HTTP endpoint (`{ text, language } -> audio/*`) used instead of `HF_TOKEN` when set. |
+| `VITE_GA_MEASUREMENT_ID` | Optional (build-time) | Google Analytics 4 Measurement ID (`G-XXXXXXXXXX`). When set at build time, enables privacy-safe GA4 tracking (strips `#c=` / `?c=` greeting tokens, anonymizes IP, respects Do-Not-Track, and tracks `page_view`, `card_reveal`, `template_applied`, `share_clicked`, `export_downloaded`, and `read_aloud_started`). |
 
 ### Honest Service Limitations
 - **Email / SMS Delivery:** Without `RESEND_API_KEY` or `MERRYME_EMAIL_WEBHOOK_URL` configured on the server, scheduled deliveries still run on the real SQLite scheduler and activate the hosted `/g/:slug` link at the scheduled UTC time, clearly marking email dispatch as `email_not_configured` instead of pretending an email was sent.

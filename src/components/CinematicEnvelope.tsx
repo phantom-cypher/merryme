@@ -9,6 +9,7 @@ import {
   Volume2,
 } from 'lucide-react';
 import type { GreetingCardData, GroupContribution } from '../types/greeting';
+import { trackEvent } from '../utils/analytics';
 import { greetingAudio } from '../utils/audio';
 import { exportCardAsPng } from '../utils/export';
 import { resolveCardStyle } from '../utils/themeResolver';
@@ -130,6 +131,11 @@ export const CinematicEnvelope: React.FC<CinematicEnvelopeProps> = ({
     if (prefersReducedMotion) {
       setPhase('revealed');
       setRevealKey((k) => k + 1);
+      trackEvent('card_reveal', {
+        reveal_style: 'envelope',
+        occasion: card.occasion,
+        language: card.language,
+      });
       return;
     }
 
@@ -146,6 +152,11 @@ export const CinematicEnvelope: React.FC<CinematicEnvelopeProps> = ({
     const doneId = window.setTimeout(() => {
       setPhase('revealed');
       setRevealKey((k) => k + 1);
+      trackEvent('card_reveal', {
+        reveal_style: 'envelope',
+        occasion: card.occasion,
+        language: card.language,
+      });
     }, 2880);
     timersRef.current.push(doneId);
   };
@@ -155,6 +166,11 @@ export const CinematicEnvelope: React.FC<CinematicEnvelopeProps> = ({
     setTilt({ rx: 0, ry: 0 });
     setPhase('revealed');
     setRevealKey((k) => k + 1);
+    trackEvent('card_reveal', {
+      reveal_style: 'envelope_skipped',
+      occasion: card.occasion,
+      language: card.language,
+    });
     if (card.melody !== 'none' && !greetingAudio.isMuted()) {
       const started = greetingAudio.play(
         card.melody,
@@ -189,6 +205,7 @@ export const CinematicEnvelope: React.FC<CinematicEnvelopeProps> = ({
     try {
       setDownloadFeedback('Rendering PNG...');
       await exportCardAsPng(card);
+      trackEvent('export_downloaded', { format: 'png' });
       setDownloadFeedback('Greeting PNG downloaded!');
       window.setTimeout(() => setDownloadFeedback(null), 2600);
     } catch {

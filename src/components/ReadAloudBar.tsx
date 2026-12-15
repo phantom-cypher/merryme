@@ -11,6 +11,7 @@ import {
 } from 'lucide-react';
 import { SUPPORTED_LANGUAGES, UI_TRANSLATIONS } from '../data/translations';
 import type { GreetingCardData, LanguageCode } from '../types/greeting';
+import { trackEvent } from '../utils/analytics';
 import { checkBackendHealth, requestServerTts } from '../utils/api';
 import { greetingAudio } from '../utils/audio';
 import {
@@ -137,6 +138,7 @@ export const ReadAloudBar: React.FC<ReadAloudBarProps> = ({
 
     // 1. Prefer attached personal voice note if recorded
     if (card.voiceNoteDataUrl) {
+      trackEvent('read_aloud_started', { language: speechLang, mode: 'voice_note' });
       playHtmlAudio(card.voiceNoteDataUrl);
       return;
     }
@@ -153,6 +155,7 @@ export const ReadAloudBar: React.FC<ReadAloudBarProps> = ({
       try {
         const blob = await requestServerTts(text, speechLang);
         const url = URL.createObjectURL(blob);
+        trackEvent('read_aloud_started', { language: speechLang, mode: 'server_tts' });
         playHtmlAudio(url, true);
         return;
       } catch (err) {
@@ -163,6 +166,7 @@ export const ReadAloudBar: React.FC<ReadAloudBarProps> = ({
     }
 
     // 3. Browser Speech Synthesis
+    trackEvent('read_aloud_started', { language: speechLang, mode: 'browser_tts' });
     greetingSpeech.speak({
       text,
       language: speechLang,

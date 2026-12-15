@@ -29,6 +29,7 @@ import {
 import { SUPPORTED_LANGUAGES, UI_TRANSLATIONS } from './data/translations';
 import type { GreetingCardData, GroupContribution, LanguageCode } from './types/greeting';
 import { fetchCloudGreeting, type CloudGreetingResponse } from './utils/api';
+import { trackEvent, trackPageView } from './utils/analytics';
 import { exportCardAsPng } from './utils/export';
 import {
   buildShareUrl,
@@ -165,6 +166,10 @@ export function App(): React.ReactElement {
     }
   }, [card, appMode]);
 
+  useEffect(() => {
+    trackPageView(appMode);
+  }, [appMode]);
+
   // Hashchange listener
   useEffect(() => {
     const onHashChange = () => {
@@ -247,6 +252,7 @@ export function App(): React.ReactElement {
       recipientName: prev.recipientName,
       senderName: prev.senderName,
     }));
+    trackEvent('template_applied', { preset_id: presetId, occasion: preset.occasion });
     showToast(`Applied "${preset.name}" template`);
   };
 
@@ -300,6 +306,7 @@ export function App(): React.ReactElement {
       : buildShareUrl(card).url;
     try {
       await navigator.clipboard.writeText(url);
+      trackEvent('share_clicked', { channel: 'copy_link' });
       showToast('Share link copied to clipboard!');
     } catch {
       setIsShareOpen(true);
@@ -309,6 +316,7 @@ export function App(): React.ReactElement {
   const handleQuickPng = async () => {
     try {
       await exportCardAsPng(card);
+      trackEvent('export_downloaded', { format: 'png' });
       showToast('Downloaded high-res PNG!');
     } catch (err) {
       showToast(err instanceof Error ? err.message : 'PNG download failed.');
