@@ -12,7 +12,11 @@ import {
   sanitizeHexColor,
   sanitizeImageDataUrl,
 } from './sanitize';
-import { sanitizeLocationForAnalytics, validateGaMeasurementId } from './analytics';
+import {
+  initAnalytics,
+  sanitizeLocationForAnalytics,
+  validateGaMeasurementId,
+} from './analytics';
 import { buildShareUrl, decodeGreetingToken, extractTokenFromLocation } from './share';
 import { detectVoiceAvailability } from './speech';
 
@@ -151,5 +155,31 @@ describe('multilingual, all-occasion, and speech checks', () => {
       'https://phantom-cypher.github.io/merryme/?c=secretPayload&g=xmas#c=N4IgSecret'
     );
     expect(cleaned).toBe('https://phantom-cypher.github.io/merryme/?g=xmas');
+  });
+
+  it('pushes native Arguments objects (not Arrays) to window.dataLayer for gtag.js', () => {
+    const pushed: unknown[] = [];
+    const fakeDoc = {
+      title: 'MERRYME',
+      head: { appendChild: () => {} },
+      querySelector: () => ({}),
+    };
+    const fakeWin = {
+      dataLayer: pushed,
+      location: { href: 'https://phantom-cypher.github.io/merryme/#c=private' },
+    };
+    Object.assign(globalThis, {
+      window: fakeWin,
+      document: fakeDoc,
+    });
+
+    const ok = initAnalytics('G-0ZYYFXGXRF');
+    expect(ok).toBe(true);
+    expect(pushed.length).toBeGreaterThanOrEqual(2);
+    expect(Array.isArray(pushed[0])).toBe(false);
+    expect(Object.prototype.toString.call(pushed[0])).toBe('[object Arguments]');
+
+    delete (globalThis as Record<string, unknown>).window;
+    delete (globalThis as Record<string, unknown>).document;
   });
 });
