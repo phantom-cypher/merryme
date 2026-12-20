@@ -38,3 +38,8 @@ npm run dev      # Terminal 2: Vite dev server on http://localhost:5173
 ```
 
 See **[DEPLOYMENT.md](./DEPLOYMENT.md)** for full deployment, environment variable, and service limitation documentation.
+---
+
+## Author & Portfolio
+
+Built by **Bright Bentum Eshun (DEV CYPHER)** — explore more projects and technical writing at **[https://phantom-cypher.github.io/](https://phantom-cypher.github.io/)**.
